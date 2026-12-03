@@ -15,6 +15,7 @@ html,body{margin:0;background:var(--bg);color:var(--ink);font:500 15px/1.5 "Noto
 button,input,select,textarea{font:inherit;color:inherit}
 header.top{position:sticky;top:0;z-index:20;background:var(--hd);color:#fff;display:flex;align-items:center;gap:8px;padding:8px 12px;padding-top:calc(8px + env(safe-area-inset-top,0px))}
 header.top h1{font-size:17px;margin:0;flex:1;font-weight:700}
+header.top .hv{font-size:13px;font-weight:700;color:var(--gold);margin-left:4px}
 header.top .back{background:none;border:0;color:#fff;font-size:22px;padding:0 8px 0 0;line-height:1}
 main{padding:8px 12px calc(76px + env(safe-area-inset-bottom,0px));max-width:760px;margin:0 auto}
 nav.bot{position:fixed;left:0;right:0;bottom:0;z-index:20;background:#fff;border-top:1.5px solid var(--hd);display:flex;padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -79,7 +80,7 @@ label.f .req{color:var(--red)} label.f .hint{font-weight:500;color:var(--ink2);f
 </style>
 </head>
 <body>
-<header class="top"><button class="back" id="backBtn" hidden aria-label="返回">‹</button><h1 id="ttl">個人資料</h1></header>
+<header class="top"><button class="back" id="backBtn" hidden aria-label="返回">‹</button><h1><span id="ttl">個人資料</span> <span class="hv" id="hver"></span></h1></header>
 <main id="main"></main>
 <nav class="bot">
 <a href="#/home" data-r="home"><b>⌂</b>進行中</a>
@@ -89,7 +90,7 @@ label.f .req{color:var(--red)} label.f .hint{font-weight:500;color:var(--ink2);f
 </nav>
 <script>
 'use strict';
-const APP_VERSION='v1.0.2';
+const APP_VERSION='v1.0.3';
 const DB_NAME='personalapp';
 const DEFAULT_CATS=['證件','保險','醫療','房產','財務','車輛','合約','家人','其他'];
 const EXP_DAYS=30;            // 幾天內到期要提醒
@@ -462,7 +463,7 @@ async function restoreFile(txt){let j;try{j=JSON.parse(txt);}catch(e){alert('備
   if(syncOn())enqueueAll(true);toast('還原完成：'+CARDS.length+' 筆');location.hash='#/home';route();}
 
 /* ---------- 啟動 ---------- */
-async function init(){await openDB();
+async function init(){$('#hver').textContent=APP_VERSION;await openDB();
   const pn=await DB.get('kv','pin');if(pn&&pn.v&&pn.v.hash)PIN=pn.v;
   if(PIN)showLock();
   const cs=await DB.get('kv','cats');if(cs&&Array.isArray(cs.v)&&cs.v.length)CATS=cs.v;
