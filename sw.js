@@ -1,5 +1,5 @@
 const PREFIX = 'personalapp-';
-const CACHE = PREFIX + 'v1.0.1';
+const CACHE = PREFIX + 'v1.0.2';
 const ASSETS = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS))); self.skipWaiting(); });
 // 只刪除個人資料 APP 自己的舊快取，不影響同網址下其他 APP
