@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#103A2C">
+<meta name="robots" content="noindex,nofollow">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<title>個人資料</title>
+<style>
+:root{--ink:#0E1A2B;--ink2:#3A4A5A;--hd:#103A2C;--bg:#FFFFFF;--surf:#EEF2EF;--line:#C3CCD0;--act:#14633F;--red:#B91C1C;--redbg:#FDE2E2;--gold:#FFD740}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:500 15px/1.5 "Noto Sans TC","Noto Sans CJK TC",system-ui,sans-serif;-webkit-text-size-adjust:100%}
+button,input,select,textarea{font:inherit;color:inherit}
+header.top{position:sticky;top:0;z-index:20;background:var(--hd);color:#fff;display:flex;align-items:center;gap:8px;padding:8px 12px;padding-top:calc(8px + env(safe-area-inset-top,0px))}
+header.top h1{font-size:17px;margin:0;flex:1;font-weight:700}
+header.top .back{background:none;border:0;color:#fff;font-size:22px;padding:0 8px 0 0;line-height:1}
+main{padding:8px 12px calc(76px + env(safe-area-inset-bottom,0px));max-width:760px;margin:0 auto}
+nav.bot{position:fixed;left:0;right:0;bottom:0;z-index:20;background:#fff;border-top:1.5px solid var(--hd);display:flex;padding-bottom:env(safe-area-inset-bottom,0px)}
+nav.bot a{flex:1;text-align:center;padding:7px 0 8px;color:var(--ink2);text-decoration:none;font-size:13px;font-weight:700}
+nav.bot a b{display:block;font-size:17px;line-height:1.2}
+nav.bot a.on{color:var(--act);box-shadow:inset 0 3px 0 var(--act)}
+.search{display:flex;gap:6px;padding:4px 0}
+.search input{flex:1;min-width:0}
+.chips{display:flex;gap:6px;overflow-x:auto;padding:4px 0 6px}
+.chip{flex:none;border:1.5px solid var(--ink2);border-radius:999px;padding:2px 11px;background:#fff;font-weight:700;font-size:14px}
+.chip.on{background:var(--hd);color:#fff;border-color:var(--hd)}
+.row{display:flex;gap:8px;align-items:baseline;width:100%;text-align:left;background:#fff;border:0;border-bottom:1px solid var(--line);padding:9px 2px;cursor:pointer}
+.row .d{flex:none;color:var(--ink2);font-size:13px;font-variant-numeric:tabular-nums}
+.row .c{flex:none;background:var(--hd);color:#fff;border-radius:5px;padding:0 6px;font-size:13px;font-weight:700}
+.row .t{flex:1;font-size:15px;font-weight:700;line-height:1.4}
+.row .n{flex:none;color:var(--ink2);font-size:12px}
+.row .e{flex:none;background:var(--red);color:#fff;border-radius:5px;padding:0 6px;font-size:12px;font-weight:700}
+.row .e.ok{background:#fff;color:var(--ink2);border:1px solid var(--line)}
+.exp{border:2px solid var(--red);border-radius:10px;padding:2px 10px 4px;margin:6px 0 8px}
+.exp .st{color:var(--red);font-weight:700;padding:4px 0 0}
+.exp .row:last-child{border-bottom:0}
+.cnt{color:var(--ink2);font-size:13px;font-weight:700;padding:2px 0}
+.empty{color:var(--ink2);padding:12px 0}
+select,input[type=text],input[type=date],input[type=search],input[type=password],textarea{width:100%;padding:8px 9px;border:1.5px solid var(--line);border-radius:8px;background:#fff;font-size:15px}
+textarea{min-height:70px;resize:vertical}
+select:focus,input:focus,textarea:focus{outline:2px solid var(--act);border-color:var(--act)}
+label.f{display:block;margin-top:10px;font-weight:700;font-size:14px}
+label.f .req{color:var(--red)} label.f .hint{font-weight:500;color:var(--ink2);font-size:13px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 8px}
+.sec{border:1.5px solid var(--hd);border-radius:10px;padding:2px 12px 12px;margin:12px 0}
+.sec>.st{margin:-2px -12px 6px;padding:6px 12px;background:var(--hd);color:#fff;font-weight:700;border-radius:8px 8px 0 0}
+.btn{border:1.5px solid var(--ink);background:#fff;border-radius:8px;padding:7px 13px;font-weight:700;font-size:14px;cursor:pointer;text-decoration:none;color:var(--ink);display:inline-block}
+.btn.pri{background:var(--act);border-color:var(--act);color:#fff}
+.btn.dan{border-color:var(--red);color:var(--red)}
+.btn.sm{padding:3px 9px;font-size:13px}
+.btns{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.thumbs{display:flex;gap:6px;overflow-x:auto;padding:6px 0}
+.thumbs .th{position:relative;flex:none}
+.thumbs img{height:110px;border:1.5px solid var(--ink);border-radius:6px;display:block;background:var(--surf)}
+.thumbs .x{position:absolute;top:3px;right:3px;background:var(--red);color:#fff;border:0;border-radius:5px;width:26px;height:26px;font-weight:700}
+.alert{border-left:5px solid var(--red);background:var(--redbg);color:var(--red);padding:8px 10px;border-radius:5px;margin:6px 0;font-weight:700;font-size:14px}
+.note{color:var(--ink2);font-size:13px;margin-top:6px}
+.ver{text-align:center;color:var(--ink2);margin-top:20px;font-size:13px;font-weight:700}
+.toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:9px 16px;border-radius:8px;font-weight:700;z-index:120;max-width:90vw;font-size:14px}
+.modal{position:fixed;inset:0;background:rgba(14,26,43,.55);z-index:110;display:flex;align-items:flex-end}
+.modal .box{background:#fff;width:100%;max-height:85vh;overflow:auto;border-radius:14px 14px 0 0;padding:14px 14px calc(18px + env(safe-area-inset-bottom,0px))}
+.viewer{position:fixed;inset:0;background:#000;z-index:70;touch-action:none;overflow:hidden}
+.viewer img{position:absolute;left:0;top:0;transform-origin:0 0;max-width:none;user-select:none;-webkit-user-drag:none}
+.viewer .bar{position:absolute;left:0;right:0;top:0;display:flex;gap:6px;padding:8px;padding-top:calc(8px + env(safe-area-inset-top,0px));background:rgba(0,0,0,.65);z-index:2;align-items:center;flex-wrap:wrap}
+.viewer .bar button{background:#fff;color:#000;border:0;border-radius:7px;padding:6px 11px;font-weight:700;font-size:14px}
+.viewer .bar span{color:#fff;flex:1;text-align:center;font-weight:700;font-size:13px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cats li{display:flex;gap:6px;align-items:center;padding:5px 0;border-bottom:1px solid var(--line)}
+.cats ul{list-style:none;padding:0;margin:4px 0}.cats .nm{flex:1;font-weight:700}
+.lock{position:fixed;inset:0;background:var(--hd);z-index:100;display:flex;align-items:center;justify-content:center;padding:20px}
+.lock .lbox{width:100%;max-width:320px;text-align:center;color:#fff}
+.lock .lt{font-size:22px;font-weight:700;margin-bottom:4px}
+.lock input{text-align:center;font-size:28px;letter-spacing:10px;margin:14px 0 6px;border:2px solid #fff}
+.lock .lerr{min-height:22px;color:var(--gold);font-weight:700}
+.lock .btn{width:100%;margin-top:6px;padding:10px;font-size:16px}
+.lock .btn.pri{background:var(--gold);border-color:var(--gold);color:var(--hd)}
+.lock .lnk{background:none;border:0;color:#fff;text-decoration:underline;margin-top:18px;font-weight:700}
+</style>
+</head>
+<body>
+<header class="top"><button class="back" id="backBtn" hidden aria-label="返回">‹</button><h1 id="ttl">個人資料</h1></header>
+<main id="main"></main>
+<nav class="bot">
+<a href="#/home" data-r="home"><b>⌂</b>進行中</a>
+<a href="#/history" data-r="history"><b>▤</b>歷史</a>
+<a href="#/new" data-r="new"><b>＋</b>新增</a>
+<a href="#/settings" data-r="settings"><b>⚙</b>設定</a>
+</nav>
+<script>
+'use strict';
+const APP_VERSION='v1.0.1';
+const DB_NAME='personalapp';
+const DEFAULT_CATS=['證件','保險','醫療','房產','財務','車輛','合約','家人','其他'];
+const EXP_DAYS=30;            // 幾天內到期要提醒
+const LOCK_MS=3*60*1000;      // 離開超過 3 分鐘回來要輸入 PIN
+let CARDS=[],CATS=DEFAULT_CATS.slice();
+const IMG=new Map();
+
+/* ---------- IndexedDB ---------- */
+let db;
+function openDB(){return new Promise((res,rej)=>{const r=indexedDB.open(DB_NAME,1);
+  r.onupgradeneeded=()=>{const d=r.result;for(const[s,k]of[['cards','id'],['images','id'],['kv','k']])if(!d.objectStoreNames.contains(s))d.createObjectStore(s,{keyPath:k});};
+  r.onsuccess=()=>{db=r.result;res(db)};r.onerror=()=>rej(r.error);});}
+function rq(r){return new Promise((res,rej)=>{r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error);});}
+const os=(s,m='readonly')=>db.transaction(s,m).objectStore(s);
+const DB={all:s=>rq(os(s).getAll()),get:(s,k)=>rq(os(s).get(k)),put:(s,v)=>rq(os(s,'readwrite').put(v)),del:(s,k)=>rq(os(s,'readwrite').delete(k)),clear:s=>rq(os(s,'readwrite').clear())};
+async function saveCats(){await DB.put('kv',{k:'cats',v:CATS});SYNC.catsDirty=true;await saveSync();scheduleFlush();}
+async function saveCard(c){c.updatedAt=Date.now();await DB.put('cards',c);const i=CARDS.findIndex(x=>x.id===c.id);if(i>=0)CARDS[i]=c;else CARDS.push(c);queueCard(c.id);}
+async function getImg(id){if(IMG.has(id))return IMG.get(id);const r=await DB.get('images',id);const d=r?r.data:'';IMG.set(id,d);return d;}
+async function putImg(id,data){IMG.set(id,data);await DB.put('images',{id,data});}
+
+/* ---------- helpers ---------- */
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+function today(){const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=s=>document.querySelector(s);
+function toast(t){document.querySelectorAll('.toast').forEach(e=>e.remove());const e=document.createElement('div');e.className='toast';e.textContent=t;document.body.appendChild(e);setTimeout(()=>e.remove(),2200);}
+const cardById=id=>CARDS.find(c=>c.id===id);
+function newCard(){return {id:uid(),date:today(),cat:'',title:'',due:'',note:'',images:[],archived:false,createdAt:Date.now(),updatedAt:Date.now()};}
+function normCard(c){return {id:c.id,date:c.date||today(),cat:c.cat||'其他',title:c.title||'',due:normDate(c.due||'')||'',note:c.note||'',images:Array.isArray(c.images)?c.images:[],archived:!!c.archived,createdAt:c.createdAt||Date.now(),updatedAt:c.updatedAt||Date.now()};}
+function normDate(s){const m=String(s).trim().match(/^(\d{4})[-\/.年](\d{1,2})[-\/.月](\d{1,2})日?$/);return m?`${m[1]}-${m[2].padStart(2,'0')}-${m[3].padStart(2,'0')}`:'';}
+// 解析「日期｜分類｜主旨」或「分類｜主旨」
+function parseLine(s){const p=String(s).split(/[｜|]/).map(x=>x.trim()).filter(Boolean);if(p.length<2)return null;
+  const d=normDate(p[0]);if(d)return p.length>=3?{date:d,cat:p[1],title:p.slice(2).join('｜')}:{date:d,title:p[1]};
+  return {cat:p[0],title:p.slice(1).join('｜')};}
+// 距離到期還有幾天（負數＝已過期）；沒有到期日回傳 null
+function daysLeft(due){if(!due)return null;const[a,b,c]=due.split('-').map(Number);const t=new Date();
+  return Math.round((new Date(a,b-1,c)-new Date(t.getFullYear(),t.getMonth(),t.getDate()))/86400000);}
+function expTag(c){const n=daysLeft(c.due);if(n===null||c.archived)return '';
+  if(n<0)return `<span class="e">已過期</span>`;if(n===0)return `<span class="e">今天到期</span>`;
+  if(n<=EXP_DAYS)return `<span class="e">剩 ${n} 天</span>`;return '';}
+
+/* ---------- 開啟密碼（PIN） ---------- */
+let PIN=null,LOCKED=false,hiddenAt=0;
+async function sha(s){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('');}
+async function setPin(p){const salt=uid()+uid();PIN={salt,hash:await sha(salt+p),len:p.length};await DB.put('kv',{k:'pin',v:PIN});}
+async function clearPin(){PIN=null;await DB.del('kv','pin');}
+function showLock(){if(!PIN||LOCKED)return;LOCKED=true;document.querySelectorAll('.modal').forEach(e=>e.remove());
+  const v=document.createElement('div');v.className='lock';
+  v.innerHTML=`<div class="lbox"><div class="lt">🔒 個人資料</div><div>請輸入 PIN</div>
+  <input type="password" inputmode="numeric" pattern="[0-9]*" maxlength="6" id="lkIn" autocomplete="off"><div class="lerr" id="lkErr"></div>
+  <button class="btn pri" id="lkGo">解鎖</button><button class="lnk" id="lkForgot">忘記 PIN</button></div>`;
+  document.body.appendChild(v);const inp=v.querySelector('#lkIn'),err=v.querySelector('#lkErr');
+  const unlock=()=>{v.remove();LOCKED=false;flush();};
+  const tryIt=async()=>{if(await sha(PIN.salt+inp.value)===PIN.hash)unlock();else{err.textContent='PIN 不正確';inp.value='';inp.focus();}};
+  inp.oninput=()=>{err.textContent='';if(inp.value.length===PIN.len)tryIt();};
+  inp.onkeydown=e=>{if(e.key==='Enter')tryIt();};v.querySelector('#lkGo').onclick=tryIt;
+  v.querySelector('#lkForgot').onclick=async()=>{
+    if(SYNC.token){const t=prompt('請輸入雲端通行碼（設定頁填的那組）來重設 PIN：');if(t==null)return;
+      if(t.trim()!==SYNC.token){alert('通行碼不正確。');return;}
+      await clearPin();unlock();alert('PIN 已取消，請到設定頁重新設定。');location.hash='#/settings';return;}
+    if(!confirm('這支手機還沒設定雲端通行碼，無法重設 PIN。\n\n要清除這支手機上「個人資料」APP 的全部資料，重新開始嗎？（無法復原）'))return;
+    if(!confirm('再確認一次：手機上的資料會全部刪除。'))return;
+    db.close();const r=indexedDB.deleteDatabase(DB_NAME);r.onsuccess=r.onerror=r.onblocked=()=>location.reload();};
+  setTimeout(()=>inp.focus(),150);}
+function pinDialog(){return new Promise(res=>{const b=document.createElement('div');b.className='modal';
+  b.innerHTML=`<div class="box"><div style="font-weight:700;font-size:16px">設定 PIN（4～6 位數字）</div>
+  <label class="f">新 PIN</label><input type="password" inputmode="numeric" maxlength="6" id="p1" autocomplete="off">
+  <label class="f">再輸入一次</label><input type="password" inputmode="numeric" maxlength="6" id="p2" autocomplete="off">
+  <div class="btns"><button class="btn pri" id="pOk">確定</button><button class="btn" id="pNo">取消</button></div></div>`;
+  document.body.appendChild(b);setTimeout(()=>b.querySelector('#p1').focus(),100);
+  b.querySelector('#pNo').onclick=()=>{b.remove();res(null);};
+  b.querySelector('#pOk').onclick=()=>{const a=b.querySelector('#p1').value,c=b.querySelector('#p2').value;
+    if(!/^\d{4,6}$/.test(a)){alert('PIN 要 4～6 位數字。');return;}if(a!==c){alert('兩次輸入不一樣。');return;}b.remove();res(a);};});}
+
+/* ---------- 路由 ---------- */
+let Q='',FC='';
+function route(){const[,r,id]=(location.hash||'#/home').split('/');
+  document.querySelectorAll('nav.bot a').forEach(a=>a.classList.toggle('on',a.dataset.r===(r==='edit'?'new':r||'home')));
+  $('#backBtn').hidden=r!=='edit';
+  if(r==='edit')return viewEdit(id);
+  if(r==='new'){F=null;return viewEdit(null);}
+  if(r==='history')return viewList(true);
+  if(r==='settings')return viewSettings();
+  return viewList(false);}
+
+/* ---------- 清單 ---------- */
+function rowHtml(c,showDue){return `<button class="row" data-open="${c.id}"><span class="d">${esc(showDue?'到期 '+c.due:c.date)}</span><span class="c">${esc(c.cat)}</span><span class="t">${esc(c.title)}</span>${expTag(c)}${c.images.length>1?`<span class="n">${c.images.length}頁</span>`:c.images.length?'':'<span class="n">無圖</span>'}</button>`;}
+function expiringHtml(){const L=CARDS.filter(c=>!c.archived&&c.due&&daysLeft(c.due)<=EXP_DAYS).sort((a,b)=>a.due.localeCompare(b.due));
+  if(!L.length)return '';return `<div class="exp"><div class="st">即將到期（${EXP_DAYS} 天內）${L.length} 筆</div>${L.map(c=>rowHtml(c,true)).join('')}</div>`;}
+function viewList(hist){$('#ttl').textContent=hist?'歷史區':'個人資料';const m=$('#main');
+  m.innerHTML=`<div data-syncbanner>${hist?'':syncBanner()}</div>${hist?'':expiringHtml()}
+  <div class="search"><input type="search" id="q" placeholder="搜尋主旨、備註…" value="${esc(Q)}" enterkeyhint="search"></div>
+  <div class="chips" id="chips"></div><div id="list"></div>`;
+  bindRetry(m);m.querySelectorAll('.exp [data-open]').forEach(b=>b.onclick=()=>openCard(b.dataset.open));
+  const q=$('#q');q.oninput=()=>{Q=q.value;renderList(hist);};renderList(hist);}
+function renderList(hist){const base=CARDS.filter(c=>!!c.archived===hist);
+  const cats=['',...CATS,...[...new Set(base.map(c=>c.cat))].filter(x=>!CATS.includes(x))];
+  if(FC&&!cats.includes(FC))FC='';
+  $('#chips').innerHTML=cats.map(c=>{const n=c?base.filter(x=>x.cat===c).length:base.length;return c&&!n?'':`<button class="chip ${FC===c?'on':''}" data-c="${esc(c)}">${esc(c||'全部')} ${n}</button>`;}).join('');
+  $('#chips').querySelectorAll('.chip').forEach(b=>b.onclick=()=>{FC=b.dataset.c;renderList(hist);});
+  const terms=Q.trim().toLowerCase().split(/\s+/).filter(Boolean);
+  const res=base.filter(c=>(!FC||c.cat===FC)&&terms.every(t=>(c.title+' '+c.cat+' '+c.date+' '+c.due+' '+c.note).toLowerCase().includes(t))).sort((a,b)=>b.date.localeCompare(a.date)||b.updatedAt-a.updatedAt);
+  let h=res.map(c=>rowHtml(c,false)).join('');
+  if(!res.length)h=`<div class="empty">${base.length?'沒有符合的資料。':hist?'歷史區還沒有資料。開啟一筆資料後按「移到歷史」，就會收到這裡。':'還沒有資料。'}</div>`;
+  if(!hist&&!CARDS.length)h+=`<div class="btns">${syncOn()?'<button class="btn pri" id="cloudRestore">從 Google Sheets 還原</button>':''}<a class="btn ${syncOn()?'':'pri'}" href="#/new">新增第一筆資料</a></div>`;
+  h+=`<div class="ver">${APP_VERSION}｜進行中 ${CARDS.filter(c=>!c.archived).length} 筆・歷史 ${CARDS.filter(c=>c.archived).length} 筆<br><span data-sync>${syncText()}</span></div>`;
+  const L=$('#list');L.innerHTML=h;L.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>openCard(b.dataset.open));
+  if($('#cloudRestore'))$('#cloudRestore').onclick=restoreCloud;}
+async function openCard(id){const c=cardById(id);if(!c)return;
+  if(!c.images.length){location.hash='#/edit/'+id;return;}
+  const urls=(await Promise.all(c.images.map(getImg))).filter(Boolean);
+  if(!urls.length){toast('這支手機上找不到圖片');location.hash='#/edit/'+id;return;}
+  openViewer(c,urls);}
+async function setArchived(c,v){c.archived=v;await saveCard(c);toast(v?'已移到歷史區':'已移回進行中');route();}
+
+/* ---------- 圖片檢視 ---------- */
+function openViewer(c,urls){let idx=0;const v=document.createElement('div');v.className='viewer';
+  v.innerHTML=`<div class="bar"><button id="vx">關閉</button><span id="vn"></span><button id="vr">旋轉</button>${urls.length>1?'<button id="vp">‹</button><button id="vnx">›</button>':''}${c.note||c.due?'<button id="vi2">資訊</button>':''}<button id="va">${c.archived?'移回進行中':'移到歷史'}</button><button id="ve">編輯</button></div><img id="vi" alt="">`;
+  document.body.appendChild(v);const img=v.querySelector('#vi');let s=1,tx=0,ty=0;const P=new Map();let st=null,lastTap=0;const BAR=52;
+  const close=()=>{v.remove();window.removeEventListener('popstate',onPop);};
+  const onPop=()=>close();history.pushState({viewer:1},'');window.addEventListener('popstate',onPop);
+  const back=()=>history.back();
+  const apply=()=>{img.style.transform=`translate(${tx}px,${ty}px) scale(${s})`;};
+  const fit=()=>{const W=v.clientWidth,H=v.clientHeight-BAR,iw=img.naturalWidth,ih=img.naturalHeight;if(!iw)return;
+    const b=Math.min(W/iw,H/ih),w=iw*b,h=ih*b;img.style.width=w+'px';img.style.height=h+'px';s=1;tx=(W-w)/2;ty=BAR+(H-h)/2;apply();};
+  const rotate=()=>{const cv=document.createElement('canvas');cv.width=img.naturalHeight;cv.height=img.naturalWidth;const g=cv.getContext('2d');
+    g.translate(cv.width,0);g.rotate(Math.PI/2);g.drawImage(img,0,0);img.onload=fit;img.src=cv.toDataURL('image/jpeg',0.92);};
+  const load=i=>{idx=(i+urls.length)%urls.length;img.onload=fit;img.src=urls[idx];v.querySelector('#vn').textContent=(urls.length>1?`${idx+1}/${urls.length}　`:'')+c.title;};
+  v.querySelector('#vx').onclick=back;v.querySelector('#vr').onclick=rotate;
+  if(urls.length>1){v.querySelector('#vp').onclick=()=>load(idx-1);v.querySelector('#vnx').onclick=()=>load(idx+1);}
+  if(v.querySelector('#vi2'))v.querySelector('#vi2').onclick=()=>alert([c.title,c.due?'到期日：'+c.due:'',c.note?'備註：'+c.note:''].filter(Boolean).join('\n\n'));
+  v.querySelector('#va').onclick=()=>{close();history.back();setArchived(c,!c.archived);};
+  v.querySelector('#ve').onclick=()=>{close();history.replaceState(null,'','#/edit/'+c.id);route();};
+  function zoomAt(x,y,k){const ns=Math.min(8,Math.max(1,s*k));k=ns/s;tx=x-(x-tx)*k;ty=y-(y-ty)*k;s=ns;if(s===1)fit();else apply();}
+  v.addEventListener('pointerdown',e=>{if(e.target.tagName==='BUTTON')return;v.setPointerCapture(e.pointerId);P.set(e.pointerId,{x:e.clientX,y:e.clientY});
+    if(P.size===1){const now=Date.now();if(now-lastTap<300){zoomAt(e.clientX,e.clientY,s>1?1/s:2.5);lastTap=0;}else lastTap=now;}
+    st={s,tx,ty,pts:[...P.values()].map(p=>({...p}))};});
+  v.addEventListener('pointermove',e=>{if(!P.has(e.pointerId)||!st)return;P.set(e.pointerId,{x:e.clientX,y:e.clientY});const pts=[...P.values()];
+    if(pts.length>=2&&st.pts.length>=2){const d0=Math.hypot(st.pts[0].x-st.pts[1].x,st.pts[0].y-st.pts[1].y)||1,d1=Math.hypot(pts[0].x-pts[1].x,pts[0].y-pts[1].y);
+      const c0={x:(st.pts[0].x+st.pts[1].x)/2,y:(st.pts[0].y+st.pts[1].y)/2},c1={x:(pts[0].x+pts[1].x)/2,y:(pts[0].y+pts[1].y)/2};
+      const ns=Math.min(8,Math.max(1,st.s*d1/d0)),k=ns/st.s;s=ns;tx=c1.x-(c0.x-st.tx)*k;ty=c1.y-(c0.y-st.ty)*k;apply();}
+    else if(pts.length===1&&s>1){tx=st.tx+pts[0].x-st.pts[0].x;ty=st.ty+pts[0].y-st.pts[0].y;apply();}});
+  const up=e=>{if(!P.has(e.pointerId))return;const p0=st&&st.pts[0];P.delete(e.pointerId);
+    if(P.size===0&&st&&st.pts.length===1&&s===1&&urls.length>1&&p0){const dx=e.clientX-p0.x;if(Math.abs(dx)>70)load(idx+(dx<0?1:-1));}
+    if(s<=1.01&&P.size===0)fit();st={s,tx,ty,pts:[...P.values()].map(p=>({...p}))};};
+  v.addEventListener('pointerup',up);v.addEventListener('pointercancel',up);
+  load(0);}
+
+/* ---------- 新增／編輯 ---------- */
+let F=null,FID=null,FIMGS=[],FNEW=new Set(),OCR_MSG='',OCR_RUN=0;
+async function viewEdit(id){
+  if(!F||FID!==(id||'new')){FID=id||'new';
+    if(id){const c=cardById(id);if(!c){$('#main').innerHTML='<div class="empty">找不到這筆資料。</div>';return;}F=JSON.parse(JSON.stringify(c));}
+    else{F=newCard();}
+    FNEW=new Set();FIMGS=[];for(const i of F.images)FIMGS.push({id:i,data:await getImg(i)});}
+  OCR_MSG='';$('#ttl').textContent=id?'編輯':'新增';renderForm();}
+function setOcrMsg(t){OCR_MSG=t;const el=$('#fOcr');if(el){el.textContent=t;el.style.display=t?'':'none';}}
+async function runOcr(dataUrl){const run=++OCR_RUN,form=F;
+  if(F.title.trim()&&!confirm('主旨已經有字，要用辨識結果取代嗎？'))return;
+  setOcrMsg(tessReady()?'辨識標題中…':'辨識標題中…（第一次使用需下載辨識檔約 6MB，請稍候）');
+  try{const t=await ocrTitle(dataUrl);if(run!==OCR_RUN||F!==form)return;
+    if(!t){setOcrMsg('辨識不到標題，請自己輸入主旨。');return;}
+    F.title=t;const el=$('#fTitle');if(el)el.value=t;
+    setOcrMsg('已帶入辨識結果，請確認文字是否正確。');}
+  catch(e){if(run===OCR_RUN)setOcrMsg('辨識失敗：'+(e.message||e)+'。請自己輸入主旨。');}}
+function renderForm(){const m=$('#main');const isNew=FID==='new';const cats=CATS.includes(F.cat)||!F.cat?CATS:[...CATS,F.cat];
+  m.innerHTML=`${isNew?`<label class="f">貼上一行 <span class="hint">日期｜分類｜主旨，貼上後自動填入</span></label><input type="text" id="fLine" placeholder="例：2026-12-03｜證件｜身分證正反面">`:''}
+  <div class="grid2"><div><label class="f">日期 <span class="req">＊</span></label><input type="date" id="fDate" value="${esc(F.date)}"></div>
+  <div><label class="f">分類 <span class="req">＊</span></label><select id="fCat"><option value="">請選擇</option>${cats.map(c=>`<option ${c===F.cat?'selected':''}>${esc(c)}</option>`).join('')}<option value="__new__">＋新增分類…</option></select></div></div>
+  <label class="f">主旨 <span class="req">＊</span> <span class="hint">不要寫證件號碼，例：身分證正反面</span></label><input type="text" id="fTitle" value="${esc(F.title)}">
+  <div class="note" id="fOcr" style="${OCR_MSG?'':'display:none'}">${esc(OCR_MSG)}</div>${FIMGS.length?'<div class="btns" style="margin-top:4px"><button class="btn sm" id="fOcrBtn">從圖片辨識主旨</button></div>':''}
+  <div class="grid2"><div><label class="f">到期日 <span class="hint">選填</span></label><input type="date" id="fDue" value="${esc(F.due)}"></div>
+  <div style="align-self:end">${F.due?'<button class="btn sm" id="fDueClr" style="margin-bottom:6px">清除到期日</button>':''}</div></div>
+  <label class="f">備註 <span class="hint">選填</span></label><textarea id="fNote">${esc(F.note)}</textarea>
+  <label class="f">圖檔 <span class="hint">可多張</span></label><div class="thumbs">${FIMGS.map((o,i)=>`<div class="th"><img src="${o.data}" alt=""><button class="x" data-rm="${i}">✕</button></div>`).join('')}</div>
+  <div class="btns" style="margin-top:2px"><label class="btn sm">＋選擇圖片<input type="file" accept="image/*" multiple id="fImg" hidden></label></div>
+  <div class="btns" style="margin-top:16px"><button class="btn pri" id="fSave" style="flex:1">儲存</button><button class="btn" id="fCancel">取消</button></div>
+  ${isNew?'':`<div class="btns"><button class="btn" id="fArch">${F.archived?'移回進行中':'移到歷史'}</button><button class="btn dan" id="fDel">刪除</button></div>`}`;
+  if(isNew)$('#fLine').oninput=e=>{const p=parseLine(e.target.value);if(!p)return;
+    if(p.date){F.date=p.date;$('#fDate').value=p.date;}
+    if(p.cat){F.cat=p.cat;const sel=$('#fCat');if(![...sel.options].some(o=>o.value===p.cat)){const o=document.createElement('option');o.textContent=p.cat;sel.insertBefore(o,sel.lastElementChild);}sel.value=p.cat;}
+    if(p.title){F.title=p.title;$('#fTitle').value=p.title;}};
+  $('#fDate').onchange=e=>F.date=e.target.value;$('#fTitle').oninput=e=>F.title=e.target.value;
+  $('#fDue').onchange=e=>{const had=!!F.due;F.due=e.target.value;if(had!==!!F.due)renderForm();};
+  if($('#fDueClr'))$('#fDueClr').onclick=()=>{F.due='';renderForm();};
+  $('#fNote').oninput=e=>F.note=e.target.value;
+  $('#fCat').onchange=e=>{if(e.target.value==='__new__'){const n=(prompt('新分類名稱')||'').trim();F.cat=n||'';renderForm();}else F.cat=e.target.value;};
+  $('#fImg').onchange=async e=>{const fs=[...e.target.files];if(!fs.length)return;toast('處理圖片中…');
+    for(const f of fs){try{const d=await compress(f);const id=uid();FIMGS.push({id,data:d});FNEW.add(id);}catch(err){alert('圖片讀取失敗：'+f.name);}}renderForm();};
+  if($('#fOcrBtn'))$('#fOcrBtn').onclick=()=>runOcr(FIMGS[0].data);
+  m.querySelectorAll('[data-rm]').forEach(b=>b.onclick=()=>{FIMGS.splice(+b.dataset.rm,1);renderForm();});
+  $('#fSave').onclick=saveForm;$('#fCancel').onclick=()=>{F=null;FID=null;history.length>1?history.back():(location.hash='#/home');};
+  if($('#fArch'))$('#fArch').onclick=async()=>{const c=cardById(F.id);F=null;FID=null;c.archived=!c.archived;await saveCard(c);toast(c.archived?'已移到歷史區':'已移回進行中');location.hash=c.archived?'#/history':'#/home';};
+  if($('#fDel'))$('#fDel').onclick=()=>delCard(cardById(F.id));}
+async function saveForm(){F.title=F.title.trim();F.note=F.note.trim();const miss=[];if(!F.date)miss.push('日期');if(!F.cat)miss.push('分類');if(!F.title)miss.push('主旨');
+  if(miss.length){alert('請填寫：'+miss.join('、'));return;}
+  if(!CATS.includes(F.cat)){CATS.push(F.cat);await saveCats();}
+  const keep=new Set(FIMGS.map(o=>o.id));for(const o of FIMGS)if(FNEW.has(o.id))await putImg(o.id,o.data);
+  const old=cardById(F.id);if(old)for(const i of old.images)if(!keep.has(i)){await DB.del('images',i);IMG.delete(i);}
+  F.images=FIMGS.map(o=>o.id);const c=F;F=null;FID=null;await saveCard(c);toast('已儲存');location.hash=c.archived?'#/history':'#/home';}
+async function delCard(c){if(!c||!confirm('刪除「'+c.title+'」？\n手機和 Google Sheets 上的資料都會刪除，無法復原。'))return;
+  for(const i of c.images){await DB.del('images',i);IMG.delete(i);}await DB.del('cards',c.id);CARDS=CARDS.filter(x=>x.id!==c.id);queueDelete(c.id);
+  F=null;FID=null;toast('已刪除');location.hash='#/home';}
+function compress(file){return new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const MX=2400;let w=im.width,h=im.height;
+  if(Math.max(w,h)>MX){const k=MX/Math.max(w,h);w=Math.round(w*k);h=Math.round(h*k);}const cv=document.createElement('canvas');cv.width=w;cv.height=h;
+  const g=cv.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,w,h);g.drawImage(im,0,0,w,h);res(cv.toDataURL('image/jpeg',0.85));};im.onerror=rej;im.src=r.result;};r.onerror=rej;r.readAsDataURL(file);});}
+
+/* ---------- 標題辨識（OCR，在手機上執行，圖片不外傳） ---------- */
+const TESS_SRC='https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js';
+const tessWorkers={};let tessLib=null;
+function loadScript(src){return new Promise((res,rej)=>{const s=document.createElement('script');s.src=src;s.onload=res;s.onerror=()=>rej(new Error('辨識元件下載失敗（請確認網路）'));document.head.appendChild(s);});}
+async function getTess(lang){
+  if(!tessLib)tessLib=window.Tesseract?Promise.resolve():loadScript(TESS_SRC);
+  try{await tessLib;}catch(e){tessLib=null;throw e;}
+  if(!tessWorkers[lang])tessWorkers[lang]=Tesseract.createWorker([lang,'eng'],1).catch(e=>{delete tessWorkers[lang];throw e;});
+  return tessWorkers[lang];}
+const tessReady=()=>!!window.Tesseract;
+function loadImage(src){return new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=rej;i.src=src;});}
+// 取圖片上方區塊並轉灰階；inv=true 時反白（處理深底白字的標題）
+function titleBand(img,frac,inv){const H=Math.max(40,Math.round(img.height*frac));const sc=Math.min(3,1800/img.width);
+  const cv=document.createElement('canvas');cv.width=Math.round(img.width*sc);cv.height=Math.round(H*sc);const g=cv.getContext('2d');
+  g.drawImage(img,0,0,img.width,H,0,0,cv.width,cv.height);const d=g.getImageData(0,0,cv.width,cv.height);const p=d.data;
+  for(let i=0;i<p.length;i+=4){let v=0.299*p[i]+0.587*p[i+1]+0.114*p[i+2];if(inv)v=255-v;p[i]=p[i+1]=p[i+2]=v;}g.putImageData(d,0,0);return cv;}
+const CJK='\\u3000-\\u9fff\\uff00-\\uffef';
+function cleanLine(s){return String(s).replace(/\s+/g,' ')
+  .replace(new RegExp(`([${CJK}])\\s+(?=[${CJK}A-Za-z0-9])`,'g'),'$1').replace(new RegExp(`([A-Za-z0-9])\\s+(?=[${CJK}])`,'g'),'$1')
+  .replace(/\s*[|│｜]\s*/g,'｜').replace(/\s*([\/／:：()（）\-–—、，,])\s*/g,'$1').replace(/\(/g,'（').replace(/\)/g,'）').replace(/:/g,'：')
+  .replace(/^[^一-鿿A-Za-z0-9（【「]+/,'').replace(/[^一-鿿A-Za-z0-9）】」%]+$/,'').replace(/）[^）]$/,'）').trim();}
+const cjkCount=s=>(String(s).match(/[一-鿿]/g)||[]).length;
+function segs(ln){const ws=(ln.words||[]).filter(w=>w.text.trim()&&w.confidence>=(/[一-鿿]/.test(w.text)?30:50));if(!ws.length)return [];
+  const lh=Math.max(...ws.map(w=>w.bbox.y1-w.bbox.y0));const out=[];let cur=[ws[0]];
+  for(let i=1;i<ws.length;i++){if(ws[i].bbox.x0-ws[i-1].bbox.x1>lh*1.6){out.push(cur);cur=[];}cur.push(ws[i]);}out.push(cur);
+  return out.map(g=>{const keep=g.filter(w=>!(w.text.length===1&&/[A-Za-z]/.test(w.text)));
+    const t=cleanLine(keep.map(w=>w.text).join(' ').replace(/\d{1,2}:\d{2}/g,' ')).replace(/[｜：\-]$/,'');
+    const hs=g.map(w=>w.bbox.y1-w.bbox.y0).sort((a,b)=>a-b);
+    const conf=keep.length?keep.reduce((a,w)=>a+w.confidence,0)/keep.length:0;return {t,h:hs[hs.length>>1],conf};});}
+async function bestTitle(w,img){let best=null;
+  for(const frac of[0.12,0.22]){for(const inv of[false,true]){const band=titleBand(img,frac,inv),H=band.height;const {data}=await w.recognize(band);
+      for(const ln of data.lines||[])for(const sg of segs(ln)){const k=cjkCount(sg.t);if(k<2)continue;
+        const score=Math.pow(sg.h,1.5)*Math.min(k,14)*(1-0.6*ln.bbox.y0/H);if(!best||score>best.score)best={t:sg.t,score,conf:sg.conf};}}
+    if(best)break;}
+  return best;}
+// 繁體、簡體各辨識一次，取信心較高的結果
+async function ocrTitle(dataUrl){const img=await loadImage(dataUrl);
+  const a=await bestTitle(await getTess('chi_tra'),img);if(a&&a.conf>=85)return a.t;
+  const b=await bestTitle(await getTess('chi_sim'),img);
+  const r=!a?b:!b?a:(b.conf>a.conf+3?b:a);return r?r.t:'';}
+
+/* ---------- 雲端同步（Google Sheets＋Drive） ---------- */
+let SYNC={url:'',token:'',queue:[],del:[],catsDirty:false,imgs:[],last:0,lastErr:''};
+let flushing=false,flushTimer=null;
+const saveSync=()=>DB.put('kv',{k:'sync',v:SYNC});
+const syncOn=()=>!!(SYNC.url&&SYNC.token);
+const pendingCount=()=>SYNC.queue.length+SYNC.del.length+(SYNC.catsDirty?1:0);
+function queueCard(id){if(!SYNC.queue.slice(flushing?1:0).includes(id))SYNC.queue.push(id);SYNC.del=SYNC.del.filter(x=>x!==id);saveSync();scheduleFlush();}
+function queueDelete(id){SYNC.queue=SYNC.queue.filter((x,i)=>x!==id||(flushing&&i===0));if(!SYNC.del.includes(id))SYNC.del.push(id);saveSync();scheduleFlush();}
+function scheduleFlush(ms){clearTimeout(flushTimer);flushTimer=setTimeout(flush,ms==null?1200:ms);}
+async function api(action,data){
+  const r=await fetch(SYNC.url,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(Object.assign({token:SYNC.token,action},data||{}))});
+  const t=await r.text();let j;
+  try{j=JSON.parse(t);}catch(e){throw new Error('連不上 Apps Script（請確認網址正確，且「誰可以存取」設為「所有人」）');}
+  if(!j.ok)throw new Error(j.error||'失敗');return j;}
+async function flush(){
+  if(flushing||!syncOn()||!navigator.onLine||!pendingCount())return;flushing=true;updateSyncUI();
+  try{
+    while(SYNC.del.length){await api('deleteCard',{id:SYNC.del[0]});SYNC.del.shift();await saveSync();}
+    if(SYNC.catsDirty){await api('putCats',{cats:CATS});SYNC.catsDirty=false;await saveSync();}
+    while(SYNC.queue.length){const c=cardById(SYNC.queue[0]);
+      if(c){const have=new Set(SYNC.imgs);const imgs=[];
+        for(const iid of c.images)if(!have.has(iid)){const d=await getImg(iid);if(d)imgs.push({id:iid,data:d});}
+        await api('putCard',{card:{id:c.id,date:c.date,cat:c.cat,title:c.title,due:c.due,note:c.note,archived:c.archived,images:c.images},images:imgs});imgs.forEach(x=>SYNC.imgs.push(x.id));}
+      SYNC.queue.shift();await saveSync();updateSyncUI();}
+    SYNC.last=Date.now();SYNC.lastErr='';await saveSync();
+  }catch(e){SYNC.lastErr=(e&&e.message==='Failed to fetch')?'網路連線失敗':(e.message||String(e));await saveSync();}
+  finally{flushing=false;updateSyncUI();if(!SYNC.lastErr&&pendingCount())scheduleFlush(300);}}
+function hhmm(t){const d=new Date(t);return `${d.getMonth()+1}/${d.getDate()} ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`;}
+function syncText(){if(!syncOn())return '雲端：未設定';const n=pendingCount();
+  if(flushing)return `雲端：上傳中…（剩 ${n} 筆）`;
+  if(SYNC.lastErr&&n)return `雲端：上傳失敗，待上傳 ${n} 筆`;
+  if(n)return `雲端：待上傳 ${n} 筆${navigator.onLine?'':'（離線）'}`;
+  return SYNC.last?`雲端：已備份 ${hhmm(SYNC.last)}`:'雲端：已連接';}
+function syncBanner(){
+  if(!syncOn())return `<div class="alert">尚未連接 Google Sheets。資料目前只存在這支手機的瀏覽器，清除瀏覽資料就會消失。 <a class="btn sm" href="#/settings">去設定</a></div>`;
+  if(SYNC.lastErr&&pendingCount())return `<div class="alert">有 ${pendingCount()} 筆尚未備份到 Google Sheets：${esc(SYNC.lastErr)} <button class="btn sm" data-retry>重新上傳</button></div>`;
+  return '';}
+function updateSyncUI(){document.querySelectorAll('[data-sync]').forEach(el=>el.textContent=syncText());
+  document.querySelectorAll('[data-syncbanner]').forEach(el=>{if(location.hash.startsWith('#/history'))return;el.innerHTML=syncBanner();bindRetry(el);});}
+function bindRetry(root){root.querySelectorAll('[data-retry]').forEach(b=>b.onclick=()=>{SYNC.lastErr='';updateSyncUI();flush();});}
+function enqueueAll(resetImgs){if(resetImgs)SYNC.imgs=[];SYNC.queue=CARDS.map(c=>c.id);SYNC.catsDirty=true;SYNC.lastErr='';saveSync();scheduleFlush(100);}
+async function restoreCloud(){
+  if(!syncOn()){alert('請先在設定頁填寫 Apps Script 網址與通行碼。');return;}
+  if(CARDS.length&&!confirm(`以 Google Sheets 的資料取代這支手機上的全部資料（目前 ${CARDS.length} 筆）？`))return;
+  toast('下載資料中…');let j;
+  try{j=await api('listAll');}catch(e){alert('還原失敗：'+e.message);return;}
+  if(!j.cards.length){alert('Google Sheets 裡還沒有資料。');return;}
+  await DB.clear('cards');await DB.clear('images');IMG.clear();CARDS=[];
+  for(const c of j.cards){const n=normCard(c);await DB.put('cards',n);CARDS.push(n);}
+  if(Array.isArray(j.cats)&&j.cats.length){CATS=j.cats;await DB.put('kv',{k:'cats',v:CATS});}
+  const ids=[...new Set(CARDS.flatMap(c=>c.images))];const got=[];
+  for(let i=0;i<ids.length;i+=3){const part=ids.slice(i,i+3);
+    try{const r=await api('getImages',{ids:part});for(const im of r.images){await putImg(im.id,im.data);got.push(im.id);}}catch(e){}
+    toast(`下載圖片 ${Math.min(i+3,ids.length)}／${ids.length}`);}
+  SYNC.queue=[];SYNC.del=[];SYNC.catsDirty=false;SYNC.imgs=got;SYNC.last=Date.now();SYNC.lastErr='';await saveSync();
+  location.hash='#/home';route();const fail=ids.length-got.length;
+  if(fail)alert(`已還原 ${CARDS.length} 筆，但有 ${fail} 張圖片下載失敗。可到設定頁再按一次「從 Google Sheets 還原」。`);else toast('還原完成：'+CARDS.length+' 筆');}
+async function testConnect(){toast('連線中…');let j;
+  try{j=await api('ping');}catch(e){alert('連線失敗：'+(e.message==='Failed to fetch'?'網路連線失敗，或網址不正確':e.message));return;}
+  SYNC.lastErr='';await saveSync();
+  if(j.count===0&&CARDS.length){toast(`連線成功，開始上傳 ${CARDS.length} 筆`);enqueueAll(true);}
+  else if(j.count>0&&!CARDS.length){if(confirm(`連線成功。Google Sheets 有 ${j.count} 筆資料，要還原到這支手機嗎？`))return restoreCloud();}
+  else if(j.count>0&&CARDS.length){if(confirm(`連線成功。Google Sheets 有 ${j.count} 筆、手機有 ${CARDS.length} 筆。\n要把手機資料上傳合併嗎？（同一筆以手機為準）`))enqueueAll(false);}
+  else toast('連線成功');
+  viewSettings();}
+function genToken(){const A='ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789';const r=crypto.getRandomValues(new Uint32Array(20));return [...r].map(x=>A[x%A.length]).join('');}
+function gasCode(){return GAS_CODE.replace("const TOKEN = '請改成你的通行碼';","const TOKEN = '"+String(SYNC.token).replace(/\\/g,'\\\\').replace(/'/g,"\\'")+"';");}
+
+/* ---------- 設定 ---------- */
+function viewSettings(){$('#ttl').textContent='設定';const m=$('#main');const used={};CARDS.forEach(c=>used[c.cat]=(used[c.cat]||0)+1);
+  m.innerHTML=`<div class="sec"><div class="st">開啟密碼（PIN）</div>
+    <div style="font-weight:700">${PIN?'已啟用':'未啟用'}</div>
+    <div class="btns"><button class="btn pri" id="pinSet">${PIN?'更改 PIN':'設定 PIN'}</button>${PIN?'<button class="btn" id="pinLock">立即上鎖</button><button class="btn dan" id="pinOff">取消 PIN</button>':''}</div>
+    <div class="note">開啟 APP，或離開超過 3 分鐘再回來，都要輸入 PIN。PIN 只能擋住旁人翻看手機；資料在手機上沒有加密。忘記 PIN 時，可以用下面的雲端通行碼重設。</div></div>
+  <div class="sec"><div class="st">Google Sheets 備份</div>
+    <div style="font-weight:700" data-sync>${syncText()}</div>${SYNC.lastErr?`<div class="alert">${esc(SYNC.lastErr)}</div>`:''}
+    <label class="f">通行碼 <span class="hint">至少 16 個字，要和 Apps Script 裡的一樣</span></label><input type="text" id="syTok" value="${esc(SYNC.token)}" autocomplete="off" autocapitalize="off" spellcheck="false">
+    <div class="btns" style="margin-top:6px"><button class="btn sm" id="syGen">產生通行碼（20 字）</button></div>
+    <label class="f">Apps Script 網址 <span class="hint">部署後取得，以 /exec 結尾</span></label><input type="text" id="syUrl" value="${esc(SYNC.url)}" placeholder="https://script.google.com/macros/s/…/exec" autocomplete="off" autocapitalize="off" spellcheck="false">
+    <div class="btns"><button class="btn pri" id="sySave">儲存並測試連線</button><button class="btn" id="syCode">複製 Apps Script 程式碼</button></div>
+    ${syncOn()?`<div class="btns"><button class="btn" id="syNow">立即同步</button><button class="btn" id="syAll">全部重新上傳</button><button class="btn dan" id="syRestore">從 Google Sheets 還原</button></div>`:''}
+    <div class="note">每次儲存會自動上傳；沒有網路時先存在手機，連線後自動補傳。網址和通行碼請另外記在安全的地方，不要外流；清除瀏覽資料後要重新填。</div></div>
+  <div class="sec cats"><div class="st">分類</div><ul>${CATS.map((c,i)=>`<li><span class="nm">${esc(c)}</span><span class="note" style="margin:0">${used[c]||0} 筆</span><button class="btn sm" data-up="${i}">↑</button><button class="btn sm" data-ren="${i}">改名</button><button class="btn sm dan" data-cdel="${i}">刪除</button></li>`).join('')}</ul><button class="btn sm" id="catAdd">＋新增分類</button></div>
+  <div class="sec"><div class="st">備份檔（手動）</div><div class="note" id="stor">　</div>
+    <div class="alert" style="margin-top:8px">備份檔包含所有證件圖片，而且沒有加密。下載後請移到安全的地方，用完就刪除。</div>
+    <div class="btns"><button class="btn" id="bk">下載備份檔</button><label class="btn dan">從備份檔還原<input type="file" accept=".json,application/json" id="rsFile" hidden></label></div></div>
+  <div class="ver">個人資料 ${APP_VERSION}</div>`;
+  $('#pinSet').onclick=async()=>{const p=await pinDialog();if(!p)return;await setPin(p);toast('PIN 已設定');viewSettings();};
+  if($('#pinOff'))$('#pinOff').onclick=async()=>{if(!confirm('取消 PIN？之後開啟 APP 不用輸入密碼。'))return;await clearPin();toast('PIN 已取消');viewSettings();};
+  if($('#pinLock'))$('#pinLock').onclick=showLock;
+  $('#syGen').onclick=()=>{if($('#syTok').value.trim()&&!confirm('要用新的通行碼取代目前的嗎？\n換了之後，Apps Script 裡的通行碼也要一起改。'))return;$('#syTok').value=genToken();toast('已產生，請按「儲存並測試連線」前先記下來');};
+  $('#sySave').onclick=async()=>{const u=$('#syUrl').value.trim(),t=$('#syTok').value.trim();
+    if(!u||!t){alert('請填寫通行碼和網址。');return;}
+    if(t.length<16){alert('通行碼至少要 16 個字。可按「產生通行碼」。');return;}
+    if(!/^https:\/\/script\.google\.com\/macros\/s\/.+\/exec$/.test(u)){alert('網址格式不對，應為 https://script.google.com/macros/s/…/exec');return;}
+    SYNC.url=u;SYNC.token=t;await saveSync();await testConnect();};
+  $('#syCode').onclick=async()=>{const t=$('#syTok').value.trim();if(t.length<16){alert('請先填寫 16 字以上的通行碼（或按「產生通行碼」），複製的程式碼會自動帶入。');return;}SYNC.token=t;await saveSync();
+    try{await navigator.clipboard.writeText(gasCode());toast('已複製（已帶入通行碼）');}catch(e){const b=document.createElement('div');b.className='modal';b.innerHTML='<div class="box"><textarea style="min-height:50vh"></textarea><div class="btns"><button class="btn">關閉</button></div></div>';b.querySelector('textarea').value=gasCode();b.querySelector('button').onclick=()=>b.remove();document.body.appendChild(b);}};
+  if($('#syNow'))$('#syNow').onclick=()=>{SYNC.lastErr='';if(!pendingCount())toast('沒有待上傳的資料');else{toast('同步中…');flush();}};
+  if($('#syAll'))$('#syAll').onclick=()=>{if(confirm(`重新上傳全部 ${CARDS.length} 筆（含圖片）？`)){enqueueAll(true);toast('開始上傳');}};
+  if($('#syRestore'))$('#syRestore').onclick=restoreCloud;
+  const re=async()=>{await saveCats();viewSettings();};
+  $('#catAdd').onclick=()=>{const n=(prompt('新分類名稱')||'').trim();if(n&&!CATS.includes(n)){CATS.push(n);re();}};
+  m.querySelectorAll('[data-up]').forEach(b=>b.onclick=()=>{const i=+b.dataset.up;if(i>0){[CATS[i-1],CATS[i]]=[CATS[i],CATS[i-1]];re();}});
+  m.querySelectorAll('[data-ren]').forEach(b=>b.onclick=async()=>{const i=+b.dataset.ren,o=CATS[i];const n=(prompt('改成（輸入已有的分類＝合併）',o)||'').trim();if(!n||n===o)return;
+    for(const c of CARDS)if(c.cat===o){c.cat=n;await saveCard(c);}if(CATS.includes(n))CATS.splice(i,1);else CATS[i]=n;re();});
+  m.querySelectorAll('[data-cdel]').forEach(b=>b.onclick=()=>{const i=+b.dataset.cdel;if(used[CATS[i]]){alert(`有 ${used[CATS[i]]} 筆資料使用「${CATS[i]}」，請先用「改名」合併到其他分類。`);return;}if(confirm('刪除分類「'+CATS[i]+'」？')){CATS.splice(i,1);re();}});
+  $('#bk').onclick=backup;$('#rsFile').onchange=async e=>{const f=e.target.files[0];if(f)await restoreFile(await f.text());e.target.value='';};
+  (async()=>{let p=false,u=0;try{p=await navigator.storage.persisted();u=(await navigator.storage.estimate()).usage||0;}catch(e){}
+    const el=$('#stor');if(el)el.textContent=`手機已使用約 ${(u/1048576).toFixed(1)} MB｜永久儲存：${p?'已取得':'未取得'}。Chrome「清除瀏覽資料」仍會刪除手機上的資料，所以請務必連接 Google Sheets。`;})();}
+async function backup(){
+  if(!confirm('備份檔會包含所有證件圖片，而且沒有加密，任何拿到檔案的人都看得到。\n\n確定要下載嗎？'))return;
+  toast('打包中…');const o={app:'personal',kind:'backup',appVersion:APP_VERSION,exportedAt:new Date().toISOString(),cats:CATS,cards:CARDS,images:await DB.all('images')};
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(o)],{type:'application/json'}));a.download=`個人資料備份_${today()}.json`;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),5000);
+  setTimeout(()=>alert('備份檔已存到手機的「下載」資料夾。\n請移到安全的地方；用完記得刪除。'),800);}
+async function restoreFile(txt){let j;try{j=JSON.parse(txt);}catch(e){alert('備份檔無法讀取。');return;}
+  if(!j||j.app!=='personal'||!Array.isArray(j.cards)){alert('這不是「個人資料」APP 的備份檔。');return;}
+  if(!confirm(`還原會取代這支手機上的全部資料。\n備份日期：${(j.exportedAt||'').slice(0,10)}，共 ${j.cards.length} 筆。確定還原？`))return;
+  await DB.clear('cards');await DB.clear('images');IMG.clear();for(const i of j.images||[])await DB.put('images',i);
+  CARDS=[];for(const c of j.cards){const n=normCard(c);await DB.put('cards',n);CARDS.push(n);}
+  if(Array.isArray(j.cats)&&j.cats.length){CATS=j.cats;await DB.put('kv',{k:'cats',v:CATS});}
+  if(syncOn())enqueueAll(true);toast('還原完成：'+CARDS.length+' 筆');location.hash='#/home';route();}
+
+/* ---------- 啟動 ---------- */
+async function init(){await openDB();
+  const pn=await DB.get('kv','pin');if(pn&&pn.v&&pn.v.hash)PIN=pn.v;
+  if(PIN)showLock();
+  const cs=await DB.get('kv','cats');if(cs&&Array.isArray(cs.v)&&cs.v.length)CATS=cs.v;
+  const sy=await DB.get('kv','sync');if(sy)SYNC=Object.assign(SYNC,sy.v);
+  CARDS=(await DB.all('cards')).map(normCard);
+  $('#backBtn').onclick=()=>{F=null;FID=null;history.length>1?history.back():(location.hash='#/home');};
+  window.addEventListener('hashchange',route);route();
+  window.addEventListener('online',()=>{updateSyncUI();flush();});window.addEventListener('offline',updateSyncUI);
+  document.addEventListener('visibilitychange',()=>{
+    if(document.visibilityState==='hidden'){hiddenAt=Date.now();return;}
+    if(PIN&&hiddenAt&&Date.now()-hiddenAt>LOCK_MS)showLock();
+    hiddenAt=0;flush();if(!location.hash||location.hash.startsWith('#/home'))updateExpiring();});
+  flush();
+  if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
+  if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});}
+// 跨日回來時更新「即將到期」天數
+function updateExpiring(){if(F)return;const m=$('#main');if(!m||!m.querySelector('#list'))return;route();}
+const GAS_CODE="// 個人資料 APP 雲端同步（Google Sheets＋Drive）v1.0.0\n// 只需修改下一行的通行碼（至少 16 個字），必須和 APP 設定頁填的通行碼完全相同。\nconst TOKEN = '請改成你的通行碼';\n\nconst SHEET = '個人資料';\nconst META = '設定';\nconst FOLDER = '個人資料APP_圖檔';\nconst HEAD = ['id', '日期', '分類', '主旨', '到期日', '備註', '狀態', '更新時間', '圖片連結（只有你本人登入才看得到）', '圖片ID（程式用，請勿修改）'];\nconst NC = HEAD.length;\n\nfunction doGet() { return out({ ok: true, msg: '個人資料 APP 雲端同步已啟用' }); }\n\nfunction doPost(e) {\n  let req;\n  try { req = JSON.parse(e.postData.contents); } catch (err) { return out({ ok: false, error: '資料格式錯誤' }); }\n  if (!TOKEN || TOKEN === '請改成你的通行碼') return out({ ok: false, error: 'Apps Script 裡的通行碼還沒改' });\n  if (TOKEN.length < 16) return out({ ok: false, error: '通行碼太短，至少要 16 個字' });\n  if (req.token !== TOKEN) return out({ ok: false, error: '通行碼錯誤' });\n  const lock = LockService.getScriptLock();\n  lock.waitLock(30000);\n  try {\n    switch (req.action) {\n      case 'ping': return out({ ok: true, count: Math.max(0, sheet_().getLastRow() - 1) });\n      case 'putCard': putCard_(req); return out({ ok: true });\n      case 'deleteCard': deleteCard_(req.id); return out({ ok: true });\n      case 'putCats': meta_().getRange(1, 1, 1, 2).setNumberFormat('@').setValues([['cats', JSON.stringify(req.cats || [])]]); return out({ ok: true });\n      case 'listAll': return out(listAll_());\n      case 'getImages': return out({ ok: true, images: getImages_(req.ids || []) });\n    }\n    return out({ ok: false, error: '未知的動作' });\n  } catch (err) {\n    return out({ ok: false, error: String((err && err.message) || err) });\n  } finally {\n    lock.releaseLock();\n  }\n}\n\nfunction out(o) { return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON); }\n\nfunction sheet_() {\n  const ss = SpreadsheetApp.getActive();\n  let sh = ss.getSheetByName(SHEET);\n  if (!sh) {\n    sh = ss.insertSheet(SHEET, 0);\n    sh.getRange(1, 1, 1, NC).setValues([HEAD]).setFontWeight('bold');\n    sh.setFrozenRows(1);\n  }\n  return sh;\n}\n\nfunction meta_() { const ss = SpreadsheetApp.getActive(); return ss.getSheetByName(META) || ss.insertSheet(META); }\n\n// 圖檔資料夾：只有你本人能看，程式不會設定任何共用\nfunction folder_() {\n  const p = PropertiesService.getScriptProperties();\n  const id = p.getProperty('folder');\n  if (id) { try { const f = DriveApp.getFolderById(id); if (!f.isTrashed()) return f; } catch (e) {} }\n  const f = DriveApp.createFolder(FOLDER);\n  p.setProperty('folder', f.getId());\n  return f;\n}\n\nfunction findRow_(sh, id) {\n  if (sh.getLastRow() < 2) return 0;\n  const r = sh.getRange(2, 1, sh.getLastRow() - 1, 1).createTextFinder(id).matchEntireCell(true).findNext();\n  return r ? r.getRow() : 0;\n}\n\nfunction fileOf_(folder, id) {\n  const it = folder.getFilesByName(id + '.jpg');\n  while (it.hasNext()) { const f = it.next(); if (!f.isTrashed()) return f; }\n  return null;\n}\n\nfunction ids_(v) { return String(v || '').split(',').map(function (x) { return x.trim(); }).filter(String); }\n\n// 避免以 = + - @ 開頭的文字被試算表當成公式\nfunction safe_(v) { v = v == null ? '' : String(v); return /^[=+\\-@]/.test(v) ? \"'\" + v : v; }\nfunction unsafe_(v) { v = String(v || ''); return /^'[=+\\-@]/.test(v) ? v.slice(1) : v; }\n\nfunction putCard_(req) {\n  const c = req.card;\n  if (!c || !c.id) throw new Error('缺少資料');\n  const sh = sheet_(), folder = folder_();\n  (req.images || []).forEach(function (im) {\n    if (fileOf_(folder, im.id)) return;\n    folder.createFile(Utilities.newBlob(Utilities.base64Decode(String(im.data).split(',')[1]), 'image/jpeg', im.id + '.jpg'));\n  });\n  let row = findRow_(sh, c.id);\n  if (row) {\n    const keep = {};\n    (c.images || []).forEach(function (x) { keep[x] = 1; });\n    ids_(sh.getRange(row, NC).getDisplayValue()).forEach(function (iid) {\n      if (!keep[iid]) { const f = fileOf_(folder, iid); if (f) f.setTrashed(true); }\n    });\n  } else {\n    row = sh.getLastRow() + 1;\n  }\n  const links = (c.images || []).map(function (iid) { const f = fileOf_(folder, iid); return f ? f.getUrl() : ''; }).filter(String).join('\\n');\n  const now = Utilities.formatDate(new Date(), Session.getScriptTimeZone(), 'yyyy-MM-dd HH:mm');\n  sh.getRange(row, 1, 1, NC).setNumberFormat('@').setValues([[c.id, safe_(c.date), safe_(c.cat), safe_(c.title), safe_(c.due), safe_(c.note), c.archived ? '歷史' : '進行中', now, links, (c.images || []).join(',')]]);\n}\n\nfunction deleteCard_(id) {\n  const sh = sheet_();\n  const row = findRow_(sh, id);\n  if (!row) return;\n  const folder = folder_();\n  ids_(sh.getRange(row, NC).getDisplayValue()).forEach(function (iid) { const f = fileOf_(folder, iid); if (f) f.setTrashed(true); });\n  sh.deleteRow(row);\n}\n\nfunction listAll_() {\n  const sh = sheet_();\n  const cards = [];\n  const last = sh.getLastRow();\n  if (last >= 2) {\n    sh.getRange(2, 1, last - 1, NC).getDisplayValues().forEach(function (r) {\n      if (!r[0]) return;\n      cards.push({ id: r[0], date: unsafe_(r[1]), cat: unsafe_(r[2]), title: unsafe_(r[3]), due: unsafe_(r[4]), note: unsafe_(r[5]), archived: r[6] === '歷史', images: ids_(r[9]) });\n    });\n  }\n  let cats = null;\n  try { const v = meta_().getRange(1, 2).getDisplayValue(); if (v) cats = JSON.parse(v); } catch (e) {}\n  return { ok: true, cards: cards, cats: cats };\n}\n\nfunction getImages_(ids) {\n  const folder = folder_();\n  const list = [];\n  ids.forEach(function (id) {\n    const f = fileOf_(folder, id);\n    if (f) list.push({ id: id, data: 'data:image/jpeg;base64,' + Utilities.base64Encode(f.getBlob().getBytes()) });\n  });\n  return list;\n}\n";
+init().catch(e=>{document.getElementById('main').innerHTML='<div class="alert">啟動失敗：'+esc(e.message)+'</div>';});
+</script>
+</body>
+</html>
