@@ -40,9 +40,13 @@ nav.bot a.on{color:var(--act);box-shadow:inset 0 3px 0 var(--act)}
 .cnt{color:var(--ink2);font-size:13px;font-weight:700;padding:2px 0}
 .empty{color:var(--ink2);padding:12px 0}
 select,input[type=text],input[type=date],input[type=search],input[type=password],textarea{width:100%;padding:8px 9px;border:1.5px solid var(--line);border-radius:8px;background:#fff;font-size:15px}
-textarea{min-height:70px;resize:vertical}
+textarea{min-height:44px;resize:vertical}
 select:focus,input:focus,textarea:focus{outline:2px solid var(--act);border-color:var(--act)}
-label.f{display:block;margin-top:10px;font-weight:700;font-size:14px}
+label.f{display:block;margin-top:8px;font-weight:700;font-size:14px}
+.lrow{display:flex;align-items:flex-end;justify-content:space-between;gap:8px;margin-bottom:3px}
+.lrow label.f{margin-bottom:0}
+.savebar{position:sticky;bottom:calc(62px + env(safe-area-inset-bottom,0px));display:flex;gap:8px;background:#fff;padding:10px 0 6px;margin-top:10px;border-top:1.5px solid var(--line);z-index:15}
+.savebar .btn{padding:11px 16px;font-size:16px}
 label.f .req{color:var(--red)} label.f .hint{font-weight:500;color:var(--ink2);font-size:13px}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 8px}
 .sec{border:1.5px solid var(--hd);border-radius:10px;padding:2px 12px 12px;margin:12px 0}
@@ -54,7 +58,7 @@ label.f .req{color:var(--red)} label.f .hint{font-weight:500;color:var(--ink2);f
 .btns{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
 .thumbs{display:flex;gap:6px;overflow-x:auto;padding:6px 0}
 .thumbs .th{position:relative;flex:none}
-.thumbs img{height:110px;border:1.5px solid var(--ink);border-radius:6px;display:block;background:var(--surf)}
+.thumbs img{height:80px;border:1.5px solid var(--ink);border-radius:6px;display:block;background:var(--surf)}
 .thumbs .x{position:absolute;top:3px;right:3px;background:var(--red);color:#fff;border:0;border-radius:5px;width:26px;height:26px;font-weight:700}
 .alert{border-left:5px solid var(--red);background:var(--redbg);color:var(--red);padding:8px 10px;border-radius:5px;margin:6px 0;font-weight:700;font-size:14px}
 .note{color:var(--ink2);font-size:13px;margin-top:6px}
@@ -69,14 +73,19 @@ label.f .req{color:var(--red)} label.f .hint{font-weight:500;color:var(--ink2);f
 .viewer .bar span{color:#fff;flex:1;text-align:center;font-weight:700;font-size:13px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .cats li{display:flex;gap:6px;align-items:center;padding:5px 0;border-bottom:1px solid var(--line)}
 .cats ul{list-style:none;padding:0;margin:4px 0}.cats .nm{flex:1;font-weight:700}
-.lock{position:fixed;inset:0;background:var(--hd);z-index:100;display:flex;align-items:center;justify-content:center;padding:20px}
-.lock .lbox{width:100%;max-width:320px;text-align:center;color:#fff}
+.lock{position:fixed;inset:0;background:var(--hd);z-index:100;display:flex;align-items:center;justify-content:center;padding:20px;user-select:none}
+.lock .lbox{width:100%;max-width:340px;text-align:center;color:#fff}
 .lock .lt{font-size:22px;font-weight:700;margin-bottom:4px}
-.lock input{text-align:center;font-size:28px;letter-spacing:10px;margin:14px 0 6px;border:2px solid #fff}
-.lock .lerr{min-height:22px;color:var(--gold);font-weight:700}
-.lock .btn{width:100%;margin-top:6px;padding:10px;font-size:16px}
-.lock .btn.pri{background:var(--gold);border-color:var(--gold);color:var(--hd)}
-.lock .lnk{background:none;border:0;color:#fff;text-decoration:underline;margin-top:18px;font-weight:700}
+.lock .ps{font-size:16px;font-weight:700}
+.lock .pd{background:#fff;color:var(--hd);border-radius:10px;margin:14px 0 4px;min-height:58px;display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:700;letter-spacing:4px}
+.lock .lerr{min-height:24px;color:var(--gold);font-weight:700}
+.lock .keys{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:6px}
+.lock .keys button{height:64px;border-radius:12px;border:0;background:rgba(255,255,255,.16);color:#fff;font-size:28px;font-weight:700;touch-action:manipulation}
+.lock .keys button:active{background:rgba(255,255,255,.35)}
+.lock .keys button.fn{font-size:24px}
+.lock .keys button.ok{background:var(--gold);color:var(--hd);font-size:19px}
+.lock .lfoot{display:flex;justify-content:center;gap:28px}
+.lock .lnk{background:none;border:0;color:#fff;text-decoration:underline;margin-top:20px;font-weight:700;font-size:16px}
 </style>
 </head>
 <body>
@@ -90,7 +99,7 @@ label.f .req{color:var(--red)} label.f .hint{font-weight:500;color:var(--ink2);f
 </nav>
 <script>
 'use strict';
-const APP_VERSION='v1.0.3';
+const APP_VERSION='v1.0.5';
 const DB_NAME='personalapp';
 const DEFAULT_CATS=['證件','保險','醫療','房產','財務','車輛','合約','家人','其他'];
 const EXP_DAYS=30;            // 幾天內到期要提醒
@@ -137,33 +146,37 @@ let PIN=null,LOCKED=false,hiddenAt=0;
 async function sha(s){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('');}
 async function setPin(p){const salt=uid()+uid();PIN={salt,hash:await sha(salt+p),len:p.length};await DB.put('kv',{k:'pin',v:PIN});}
 async function clearPin(){PIN=null;await DB.del('kv','pin');}
+// 自製數字鍵盤：不叫出手機鍵盤、不觸發 Chrome 密碼管理員，輸入顯示 ＊
+function pinPad(o){const v=document.createElement('div');v.className='lock';let val='',fixed=o.fixedLen||0;
+  v.innerHTML=`<div class="lbox"><div class="lt">🔒 個人資料</div><div class="ps"></div><div class="pd"></div><div class="lerr"></div>
+  <div class="keys">${[1,2,3,4,5,6,7,8,9].map(n=>`<button data-k="${n}">${n}</button>`).join('')}<button class="fn" data-k="del">⌫</button><button data-k="0">0</button><button class="ok" data-k="ok">確定</button></div>
+  <div class="lfoot">${o.onCancel?'<button class="lnk" data-k="cancel">取消</button>':''}${o.onForgot?'<button class="lnk" data-k="forgot">忘記 PIN</button>':''}</div></div>`;
+  document.body.appendChild(v);const ps=v.querySelector('.ps'),pd=v.querySelector('.pd'),pe=v.querySelector('.lerr');
+  const show=()=>{const n=fixed||Math.max(4,val.length);pd.textContent=Array.from({length:n},(_,i)=>i<val.length?'＊':'－').join(' ');};
+  const api={el:v,clear(){val='';show();},err(t){pe.textContent=t;},sub(t){ps.textContent=t;},fix(n){fixed=n;show();},close(){v.remove();}};
+  v.querySelectorAll('[data-k]').forEach(btn=>btn.onclick=()=>{const k=btn.dataset.k;
+    if(k==='cancel')return o.onCancel(api);if(k==='forgot')return o.onForgot(api);
+    if(k==='del'){val=val.slice(0,-1);show();return;}
+    if(k==='ok'){if(val.length)o.onEnter(val,api);return;}
+    if(val.length>=6)return;pe.textContent='';val+=k;show();if(fixed&&val.length===fixed)o.onEnter(val,api);});
+  api.sub(o.sub||'');show();return api;}
 function showLock(){if(!PIN||LOCKED)return;LOCKED=true;document.querySelectorAll('.modal').forEach(e=>e.remove());
-  const v=document.createElement('div');v.className='lock';
-  v.innerHTML=`<div class="lbox"><div class="lt">🔒 個人資料</div><div>請輸入 PIN</div>
-  <input type="password" inputmode="numeric" pattern="[0-9]*" maxlength="6" id="lkIn" autocomplete="off"><div class="lerr" id="lkErr"></div>
-  <button class="btn pri" id="lkGo">解鎖</button><button class="lnk" id="lkForgot">忘記 PIN</button></div>`;
-  document.body.appendChild(v);const inp=v.querySelector('#lkIn'),err=v.querySelector('#lkErr');
-  const unlock=()=>{v.remove();LOCKED=false;flush();};
-  const tryIt=async()=>{if(await sha(PIN.salt+inp.value)===PIN.hash)unlock();else{err.textContent='PIN 不正確';inp.value='';inp.focus();}};
-  inp.oninput=()=>{err.textContent='';if(inp.value.length===PIN.len)tryIt();};
-  inp.onkeydown=e=>{if(e.key==='Enter')tryIt();};v.querySelector('#lkGo').onclick=tryIt;
-  v.querySelector('#lkForgot').onclick=async()=>{
-    if(SYNC.token){const t=prompt('請輸入雲端通行碼（設定頁填的那組）來重設 PIN：');if(t==null)return;
-      if(t.trim()!==SYNC.token){alert('通行碼不正確。');return;}
-      await clearPin();unlock();alert('PIN 已取消，請到設定頁重新設定。');location.hash='#/settings';return;}
-    if(!confirm('這支手機還沒設定雲端通行碼，無法重設 PIN。\n\n要清除這支手機上「個人資料」APP 的全部資料，重新開始嗎？（無法復原）'))return;
-    if(!confirm('再確認一次：手機上的資料會全部刪除。'))return;
-    db.close();const r=indexedDB.deleteDatabase(DB_NAME);r.onsuccess=r.onerror=r.onblocked=()=>location.reload();};
-  setTimeout(()=>inp.focus(),150);}
-function pinDialog(){return new Promise(res=>{const b=document.createElement('div');b.className='modal';
-  b.innerHTML=`<div class="box"><div style="font-weight:700;font-size:16px">設定 PIN（4～6 位數字）</div>
-  <label class="f">新 PIN</label><input type="password" inputmode="numeric" maxlength="6" id="p1" autocomplete="off">
-  <label class="f">再輸入一次</label><input type="password" inputmode="numeric" maxlength="6" id="p2" autocomplete="off">
-  <div class="btns"><button class="btn pri" id="pOk">確定</button><button class="btn" id="pNo">取消</button></div></div>`;
-  document.body.appendChild(b);setTimeout(()=>b.querySelector('#p1').focus(),100);
-  b.querySelector('#pNo').onclick=()=>{b.remove();res(null);};
-  b.querySelector('#pOk').onclick=()=>{const a=b.querySelector('#p1').value,c=b.querySelector('#p2').value;
-    if(!/^\d{4,6}$/.test(a)){alert('PIN 要 4～6 位數字。');return;}if(a!==c){alert('兩次輸入不一樣。');return;}b.remove();res(a);};});}
+  const pad=pinPad({sub:'請輸入 PIN',fixedLen:PIN.len,
+    onEnter:async(val,p)=>{if(await sha(PIN.salt+val)===PIN.hash){p.close();LOCKED=false;flush();}else{p.clear();p.err('PIN 不正確');}},
+    onForgot:async p=>{
+      if(SYNC.token){const t=prompt('請輸入雲端通行碼（設定頁填的那組）來重設 PIN：');if(t==null)return;
+        if(t.trim()!==SYNC.token){alert('通行碼不正確。');return;}
+        await clearPin();p.close();LOCKED=false;alert('PIN 已取消，請到設定頁重新設定。');location.hash='#/settings';return;}
+      if(!confirm('這支手機還沒設定雲端通行碼，無法重設 PIN。\n\n要清除這支手機上「個人資料」APP 的全部資料，重新開始嗎？（無法復原）'))return;
+      if(!confirm('再確認一次：手機上的資料會全部刪除。'))return;
+      db.close();const r=indexedDB.deleteDatabase(DB_NAME);r.onsuccess=r.onerror=r.onblocked=()=>location.reload();}});}
+function pinDialog(){return new Promise(res=>{let first='';
+  pinPad({sub:'設定新 PIN（4～6 位數字）',
+    onCancel:p=>{p.close();res(null);},
+    onEnter:(val,p)=>{
+      if(!first){if(val.length<4){p.clear();p.err('PIN 至少 4 位數字');return;}first=val;p.clear();p.sub('請再輸入一次');p.fix(val.length);return;}
+      if(val===first){p.close();res(val);return;}
+      first='';p.fix(0);p.clear();p.sub('設定新 PIN（4～6 位數字）');p.err('兩次輸入不一樣，請重新設定');}});});}
 
 /* ---------- 路由 ---------- */
 let Q='',FC='';
@@ -260,15 +273,15 @@ function renderForm(){const m=$('#main');const isNew=FID==='new';const cats=CATS
   m.innerHTML=`${isNew?`<label class="f">貼上一行 <span class="hint">日期｜分類｜主旨，貼上後自動填入</span></label><input type="text" id="fLine" placeholder="例：2026-12-03｜證件｜身分證正反面">`:''}
   <div class="grid2"><div><label class="f">日期 <span class="req">＊</span></label><input type="date" id="fDate" value="${esc(F.date)}"></div>
   <div><label class="f">分類 <span class="req">＊</span></label><select id="fCat"><option value="">請選擇</option>${cats.map(c=>`<option ${c===F.cat?'selected':''}>${esc(c)}</option>`).join('')}<option value="__new__">＋新增分類…</option></select></div></div>
-  <label class="f">主旨 <span class="req">＊</span> <span class="hint">不要寫證件號碼，例：身分證正反面</span></label><input type="text" id="fTitle" value="${esc(F.title)}">
-  <div class="note" id="fOcr" style="${OCR_MSG?'':'display:none'}">${esc(OCR_MSG)}</div>${FIMGS.length?'<div class="btns" style="margin-top:4px"><button class="btn sm" id="fOcrBtn">從圖片辨識主旨</button></div>':''}
+  <div class="lrow"><label class="f">主旨 <span class="req">＊</span> <span class="hint">不寫證件號碼</span></label>${FIMGS.length?'<button class="btn sm" id="fOcrBtn">從圖片辨識</button>':''}</div><input type="text" id="fTitle" value="${esc(F.title)}">
+  <div class="note" id="fOcr" style="${OCR_MSG?'':'display:none'}">${esc(OCR_MSG)}</div>
   <div class="grid2"><div><label class="f">到期日 <span class="hint">選填</span></label><input type="date" id="fDue" value="${esc(F.due)}"></div>
   <div style="align-self:end">${F.due?'<button class="btn sm" id="fDueClr" style="margin-bottom:6px">清除到期日</button>':''}</div></div>
-  <label class="f">備註 <span class="hint">選填</span></label><textarea id="fNote">${esc(F.note)}</textarea>
-  <label class="f">圖檔 <span class="hint">可多張</span></label><div class="thumbs">${FIMGS.map((o,i)=>`<div class="th"><img src="${o.data}" alt=""><button class="x" data-rm="${i}">✕</button></div>`).join('')}</div>
-  <div class="btns" style="margin-top:2px"><label class="btn sm">＋選擇圖片<input type="file" accept="image/*" multiple id="fImg" hidden></label></div>
-  <div class="btns" style="margin-top:16px"><button class="btn pri" id="fSave" style="flex:1">儲存</button><button class="btn" id="fCancel">取消</button></div>
-  ${isNew?'':`<div class="btns"><button class="btn" id="fArch">${F.archived?'移回進行中':'移到歷史'}</button><button class="btn dan" id="fDel">刪除</button></div>`}`;
+  <label class="f">備註 <span class="hint">選填</span></label><textarea id="fNote" rows="1">${esc(F.note)}</textarea>
+  <div class="lrow"><label class="f">圖檔 <span class="hint">可多張</span></label><label class="btn sm">＋選擇圖片<input type="file" accept="image/*" multiple id="fImg" hidden></label></div>
+  <div class="thumbs">${FIMGS.map((o,i)=>`<div class="th"><img src="${o.data}" alt=""><button class="x" data-rm="${i}">✕</button></div>`).join('')}</div>
+  ${isNew?'':`<div class="btns"><button class="btn" id="fArch">${F.archived?'移回進行中':'移到歷史'}</button><button class="btn dan" id="fDel">刪除</button></div>`}
+  <div class="savebar"><button class="btn pri" id="fSave" style="flex:1">儲存</button><button class="btn" id="fCancel">取消</button></div>`;
   if(isNew)$('#fLine').oninput=e=>{const p=parseLine(e.target.value);if(!p)return;
     if(p.date){F.date=p.date;$('#fDate').value=p.date;}
     if(p.cat){F.cat=p.cat;const sel=$('#fCat');if(![...sel.options].some(o=>o.value===p.cat)){const o=document.createElement('option');o.textContent=p.cat;sel.insertBefore(o,sel.lastElementChild);}sel.value=p.cat;}
